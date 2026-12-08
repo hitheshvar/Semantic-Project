@@ -1,0 +1,3456 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/nhs-supply-chain#"
+     xml:base="http://www.semanticweb.org/nhs-supply-chain"
+     xmlns:nsc="http://www.semanticweb.org/nhs-supply-chain#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/nhs-supply-chain">
+        <rdfs:comment xml:lang="en">Ontology for hospital stock, replenishment, purchasing, deliveries and storage in an NHS Trust. Built to answer 28 competency questions.</rdfs:comment>
+        <rdfs:label xml:lang="en">NHS Supply Chain Ontology</rdfs:label>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#belongsTo -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#belongsTo">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Location"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/nhs-supply-chain#NHSTrust"/>
+        <rdfs:comment xml:lang="en">Trust that a location belongs to.</rdfs:comment>
+        <rdfs:label xml:lang="en">belongsTo</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#follows -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#follows">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Activity"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Activity"/>
+        <rdfs:comment xml:lang="en">Process sequence: this activity follows another.</rdfs:comment>
+        <rdfs:label xml:lang="en">follows</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#forDepartment -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#forDepartment">
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/nhs-supply-chain#Ordering"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/nhs-supply-chain#PurchaseOrder"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/nhs-supply-chain#Replenishment"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/nhs-supply-chain#ReplenishmentRequest"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Department"/>
+        <rdfs:comment xml:lang="en">Department an order, request or replenishment is for.</rdfs:comment>
+        <rdfs:label xml:lang="en">forDepartment</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#fulfilledBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#fulfilledBy">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/nhs-supply-chain#fulfils"/>
+        <rdfs:label xml:lang="en">fulfilledBy</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#fulfils -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#fulfils">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Delivery"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PurchaseOrder"/>
+        <rdfs:comment xml:lang="en">Purchase order a delivery (partly) fulfils.</rdfs:comment>
+        <rdfs:label xml:lang="en">fulfils</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#hasBatch -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#hasBatch">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Delivery"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Batch"/>
+        <rdfs:comment xml:lang="en">Batches contained in a delivery.</rdfs:comment>
+        <rdfs:label xml:lang="en">hasBatch</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#hasOrderLine -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#hasOrderLine">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/nhs-supply-chain#isOrderLineOf"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PurchaseOrder"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/nhs-supply-chain#OrderLine"/>
+        <rdfs:comment xml:lang="en">Lines on a purchase order.</rdfs:comment>
+        <rdfs:label xml:lang="en">hasOrderLine</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#heldAt -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#heldAt">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Location"/>
+        <rdfs:comment xml:lang="en">Location whose stock the record describes.</rdfs:comment>
+        <rdfs:label xml:lang="en">heldAt</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#isOrderLineOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#isOrderLineOf">
+        <rdfs:label xml:lang="en">isOrderLineOf</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#movedFrom -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#movedFrom">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#InternalMovement"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Location"/>
+        <rdfs:comment xml:lang="en">Origin of an internal movement.</rdfs:comment>
+        <rdfs:label xml:lang="en">movedFrom</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#movedTo -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#movedTo">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#InternalMovement"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Location"/>
+        <rdfs:comment xml:lang="en">Destination of an internal movement.</rdfs:comment>
+        <rdfs:label xml:lang="en">movedTo</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#performedAt -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#performedAt">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Activity"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Location"/>
+        <rdfs:comment xml:lang="en">Location where an activity took place.</rdfs:comment>
+        <rdfs:label xml:lang="en">performedAt</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#performedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#performedBy">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Activity"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StaffRole"/>
+        <rdfs:comment xml:lang="en">Staff member who performed an activity.</rdfs:comment>
+        <rdfs:label xml:lang="en">performedBy</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#placedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#placedBy">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PurchaseOrder"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StaffRole"/>
+        <rdfs:comment xml:lang="en">Staff member who raised the purchase order.</rdfs:comment>
+        <rdfs:label xml:lang="en">placedBy</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#placedWith -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#placedWith">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PurchaseOrder"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Supplier"/>
+        <rdfs:comment xml:lang="en">Supplier a purchase order was placed with.</rdfs:comment>
+        <rdfs:label xml:lang="en">placedWith</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#providesCondition -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#providesCondition">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Location"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StorageCondition"/>
+        <rdfs:comment xml:lang="en">Storage condition a location can provide.</rdfs:comment>
+        <rdfs:label xml:lang="en">providesCondition</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#raisedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#raisedBy">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#ReplenishmentRequest"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StaffRole"/>
+        <rdfs:comment xml:lang="en">Staff member who raised a replenishment request.</rdfs:comment>
+        <rdfs:label xml:lang="en">raisedBy</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#receivedAt -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#receivedAt">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Delivery"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/nhs-supply-chain#GoodsIn"/>
+        <rdfs:comment xml:lang="en">Goods-in point where a delivery was received.</rdfs:comment>
+        <rdfs:label xml:lang="en">receivedAt</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#refersToItem -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#refersToItem">
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/nhs-supply-chain#Batch"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/nhs-supply-chain#OrderLine"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/nhs-supply-chain#ReplenishmentRequest"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Item"/>
+        <rdfs:comment xml:lang="en">The item a line, stock record, batch or request is about.</rdfs:comment>
+        <rdfs:label xml:lang="en">refersToItem</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#relatesToDelivery -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#relatesToDelivery">
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/nhs-supply-chain#DeliveryNote"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/nhs-supply-chain#GoodsReceivedNote"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Delivery"/>
+        <rdfs:comment xml:lang="en">Delivery a note documents.</rdfs:comment>
+        <rdfs:label xml:lang="en">relatesToDelivery</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#relatesToOrder -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#relatesToOrder">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Activity"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PurchaseOrder"/>
+        <rdfs:comment xml:lang="en">Purchase order an activity concerns.</rdfs:comment>
+        <rdfs:label xml:lang="en">relatesToOrder</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#requiresCondition -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#requiresCondition">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Item"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StorageCondition"/>
+        <rdfs:comment xml:lang="en">Storage condition an item must be kept in.</rdfs:comment>
+        <rdfs:label xml:lang="en">requiresCondition</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#servesDepartment -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#servesDepartment">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StagingArea"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Department"/>
+        <rdfs:comment xml:lang="en">Department a staging area serves.</rdfs:comment>
+        <rdfs:label xml:lang="en">servesDepartment</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#storedIn -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#storedIn">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Batch"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Location"/>
+        <rdfs:comment xml:lang="en">Location where a received batch is stored.</rdfs:comment>
+        <rdfs:label xml:lang="en">storedIn</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#suppliedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#suppliedBy">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/nhs-supply-chain#supplies"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Item"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Supplier"/>
+        <rdfs:comment xml:lang="en">Supplier that can provide an item.</rdfs:comment>
+        <rdfs:label xml:lang="en">suppliedBy</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#supplies -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#supplies">
+        <rdfs:label xml:lang="en">supplies</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#worksIn -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#worksIn">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StaffRole"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Location"/>
+        <rdfs:comment xml:lang="en">Location a staff member is based in.</rdfs:comment>
+        <rdfs:label xml:lang="en">worksIn</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#activityDate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#activityDate">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Activity"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:comment xml:lang="en">Date the activity took place / is scheduled.</rdfs:comment>
+        <rdfs:label xml:lang="en">activityDate</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#activityStatus -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#activityStatus">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Activity"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Pending | InProgress | Completed.</rdfs:comment>
+        <rdfs:label xml:lang="en">activityStatus</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#batchNumber -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#batchNumber">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Batch"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Manufacturer batch / lot number.</rdfs:comment>
+        <rdfs:label xml:lang="en">batchNumber</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#currentQuantity -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#currentQuantity">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment xml:lang="en">Units currently on the shelf.</rdfs:comment>
+        <rdfs:label xml:lang="en">currentQuantity</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#deliveryStatus -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#deliveryStatus">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Delivery"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Expected | Received.</rdfs:comment>
+        <rdfs:label xml:lang="en">deliveryStatus</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#expectedDeliveryDate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#expectedDeliveryDate">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/nhs-supply-chain#Delivery"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/nhs-supply-chain#PurchaseOrder"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:comment xml:lang="en">Date delivery is due.</rdfs:comment>
+        <rdfs:label xml:lang="en">expectedDeliveryDate</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#expiryDate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#expiryDate">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Batch"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:comment xml:lang="en">Expiry date of the batch.</rdfs:comment>
+        <rdfs:label xml:lang="en">expiryDate</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#lastCountedDate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#lastCountedDate">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:comment xml:lang="en">Date the stock was last counted.</rdfs:comment>
+        <rdfs:label xml:lang="en">lastCountedDate</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#maximumStockLevel -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#maximumStockLevel">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment xml:lang="en">Par / maximum level: above this is excess.</rdfs:comment>
+        <rdfs:label xml:lang="en">maximumStockLevel</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#minimumStockLevel -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#minimumStockLevel">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment xml:lang="en">Reorder point: replenish at or below this.</rdfs:comment>
+        <rdfs:label xml:lang="en">minimumStockLevel</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#orderDate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#orderDate">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PurchaseOrder"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:comment xml:lang="en">Date the order was placed.</rdfs:comment>
+        <rdfs:label xml:lang="en">orderDate</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#orderStatus -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#orderStatus">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PurchaseOrder"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Pending | PartiallyDelivered | Delivered | Cancelled.</rdfs:comment>
+        <rdfs:label xml:lang="en">orderStatus</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#packSize -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#packSize">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Item"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment xml:lang="en">Units per orderable pack.</rdfs:comment>
+        <rdfs:label xml:lang="en">packSize</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#productCode -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#productCode">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Item"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Catalogue code of the product.</rdfs:comment>
+        <rdfs:label xml:lang="en">productCode</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#productName -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#productName">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Item"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Product description.</rdfs:comment>
+        <rdfs:label xml:lang="en">productName</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#quantityOrdered -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#quantityOrdered">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#OrderLine"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment xml:lang="en">Units ordered on the line.</rdfs:comment>
+        <rdfs:label xml:lang="en">quantityOrdered</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#quantityReceived -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#quantityReceived">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/nhs-supply-chain#Batch"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/nhs-supply-chain#OrderLine"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment xml:lang="en">Units received.</rdfs:comment>
+        <rdfs:label xml:lang="en">quantityReceived</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#receivedDate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#receivedDate">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Delivery"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:comment xml:lang="en">Date the delivery actually arrived.</rdfs:comment>
+        <rdfs:label xml:lang="en">receivedDate</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#requestDate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#requestDate">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#ReplenishmentRequest"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:comment xml:lang="en">Date the request was raised.</rdfs:comment>
+        <rdfs:label xml:lang="en">requestDate</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#requestStatus -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#requestStatus">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#ReplenishmentRequest"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Pending | Approved | Completed.</rdfs:comment>
+        <rdfs:label xml:lang="en">requestStatus</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#requestedQuantity -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#requestedQuantity">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#ReplenishmentRequest"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment xml:lang="en">Units requested.</rdfs:comment>
+        <rdfs:label xml:lang="en">requestedQuantity</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#staffName -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#staffName">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StaffRole"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Full name of staff member.</rdfs:comment>
+        <rdfs:label xml:lang="en">staffName</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#temperatureRange -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#temperatureRange">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StorageCondition"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Required temperature / storage description.</rdfs:comment>
+        <rdfs:label xml:lang="en">temperatureRange</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#unitPrice -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/nhs-supply-chain#unitPrice">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Item"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:comment xml:lang="en">Price per unit of issue (GBP).</rdfs:comment>
+        <rdfs:label xml:lang="en">unitPrice</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Activity -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#Activity">
+        <rdfs:comment xml:lang="en">A supply chain process step performed by staff.</rdfs:comment>
+        <rdfs:label xml:lang="en">Activity</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Batch -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#Batch">
+        <rdfs:comment xml:lang="en">A received batch/lot of an item with batch number and expiry date.</rdfs:comment>
+        <rdfs:label xml:lang="en">Batch</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Buyer -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#Buyer">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StaffRole"/>
+        <rdfs:comment xml:lang="en">Raises purchase orders with suppliers.</rdfs:comment>
+        <rdfs:label xml:lang="en">Buyer</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Delivery -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#Delivery">
+        <rdfs:comment xml:lang="en">A shipment from a supplier against a purchase order.</rdfs:comment>
+        <rdfs:label xml:lang="en">Delivery</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#DeliveryNote -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#DeliveryNote">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Document"/>
+        <rdfs:comment xml:lang="en">Supplier&apos;s note accompanying a delivery.</rdfs:comment>
+        <rdfs:label xml:lang="en">DeliveryNote</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Department -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#Department">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Location"/>
+        <rdfs:comment xml:lang="en">Clinical department that holds and consumes stock (e.g. Emergency Department, ICU).</rdfs:comment>
+        <rdfs:label xml:lang="en">Department</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Document -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#Document">
+        <rdfs:comment xml:lang="en">A supply chain document.</rdfs:comment>
+        <rdfs:label xml:lang="en">Document</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#GoodsIn -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#GoodsIn">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Location"/>
+        <rdfs:comment xml:lang="en">Goods-in bay where supplier deliveries are received.</rdfs:comment>
+        <rdfs:label xml:lang="en">GoodsIn</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#GoodsReceivedNote -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#GoodsReceivedNote">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Document"/>
+        <rdfs:comment xml:lang="en">Trust record confirming goods were received.</rdfs:comment>
+        <rdfs:label xml:lang="en">GoodsReceivedNote</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#InternalMovement -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#InternalMovement">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Activity"/>
+        <rdfs:comment xml:lang="en">Movement of stock between internal locations.</rdfs:comment>
+        <rdfs:label xml:lang="en">InternalMovement</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Item -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#Item">
+        <rdfs:comment xml:lang="en">A product held in stock.</rdfs:comment>
+        <rdfs:label xml:lang="en">Item</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Location -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#Location">
+        <rdfs:comment xml:lang="en">A physical place in the Trust where goods are received, held or used.</rdfs:comment>
+        <rdfs:label xml:lang="en">Location</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Manager -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#Manager">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StaffRole"/>
+        <rdfs:comment xml:lang="en">Supply chain / materials manager.</rdfs:comment>
+        <rdfs:label xml:lang="en">Manager</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#MaterialController -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#MaterialController">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StaffRole"/>
+        <rdfs:comment xml:lang="en">Manages department stock levels and top-up ordering.</rdfs:comment>
+        <rdfs:label xml:lang="en">MaterialController</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#MaterialHandler -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#MaterialHandler">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StaffRole"/>
+        <rdfs:comment xml:lang="en">Moves and puts away stock.</rdfs:comment>
+        <rdfs:label xml:lang="en">MaterialHandler</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#MedicalConsumable -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#MedicalConsumable">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Item"/>
+        <rdfs:comment xml:lang="en">Single-use clinical consumable.</rdfs:comment>
+        <rdfs:label xml:lang="en">MedicalConsumable</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#NHSTrust -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#NHSTrust">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Organisation"/>
+        <rdfs:comment xml:lang="en">NHS Trust that owns the locations.</rdfs:comment>
+        <rdfs:label xml:lang="en">NHSTrust</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#OrderLine -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#OrderLine">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Document"/>
+        <rdfs:comment xml:lang="en">One product line on a purchase order.</rdfs:comment>
+        <rdfs:label xml:lang="en">OrderLine</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Ordering -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#Ordering">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Activity"/>
+        <rdfs:comment xml:lang="en">Placing an order for a department.</rdfs:comment>
+        <rdfs:label xml:lang="en">Ordering</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Organisation -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#Organisation">
+        <rdfs:comment xml:lang="en">An organisation in the supply chain.</rdfs:comment>
+        <rdfs:label xml:lang="en">Organisation</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PPE -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#PPE">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Item"/>
+        <rdfs:comment xml:lang="en">Personal protective equipment.</rdfs:comment>
+        <rdfs:label xml:lang="en">PPE</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Pharmaceutical -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#Pharmaceutical">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Item"/>
+        <rdfs:comment xml:lang="en">Medicine or drug product.</rdfs:comment>
+        <rdfs:label xml:lang="en">Pharmaceutical</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PurchaseOrder -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#PurchaseOrder">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Document"/>
+        <rdfs:comment xml:lang="en">Order placed with a supplier.</rdfs:comment>
+        <rdfs:label xml:lang="en">PurchaseOrder</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PutAway -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#PutAway">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Activity"/>
+        <rdfs:comment xml:lang="en">Putting received stock away in its location.</rdfs:comment>
+        <rdfs:label xml:lang="en">PutAway</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Receiving -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#Receiving">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Activity"/>
+        <rdfs:comment xml:lang="en">Receiving a delivery at goods-in.</rdfs:comment>
+        <rdfs:label xml:lang="en">Receiving</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Replenishment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#Replenishment">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Activity"/>
+        <rdfs:comment xml:lang="en">Daily stock top-up of a department.</rdfs:comment>
+        <rdfs:label xml:lang="en">Replenishment</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#ReplenishmentRequest -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#ReplenishmentRequest">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Document"/>
+        <rdfs:comment xml:lang="en">Request from a department to top up an item.</rdfs:comment>
+        <rdfs:label xml:lang="en">ReplenishmentRequest</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#StaffRole -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#StaffRole">
+        <rdfs:comment xml:lang="en">A member of staff, classified by supply chain role.</rdfs:comment>
+        <rdfs:label xml:lang="en">StaffRole</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#StagingArea -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#StagingArea">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Location"/>
+        <rdfs:comment xml:lang="en">Holding area where stock is staged before put-away into a department.</rdfs:comment>
+        <rdfs:label xml:lang="en">StagingArea</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#StockRecord -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#StockRecord">
+        <rdfs:comment xml:lang="en">The stock position of one item at one location, with min/max thresholds.</rdfs:comment>
+        <rdfs:label xml:lang="en">StockRecord</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#StorageCondition -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#StorageCondition">
+        <rdfs:comment xml:lang="en">Required or available storage environment (e.g. 2-8C refrigerated).</rdfs:comment>
+        <rdfs:label xml:lang="en">StorageCondition</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stores -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stores">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Location"/>
+        <rdfs:comment xml:lang="en">Central or specialist store (e.g. main stores, pharmacy stores).</rdfs:comment>
+        <rdfs:label xml:lang="en">Stores</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Supervisor -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#Supervisor">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StaffRole"/>
+        <rdfs:comment xml:lang="en">Supervises stores and goods-in operations.</rdfs:comment>
+        <rdfs:label xml:lang="en">Supervisor</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Supplier -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#Supplier">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Organisation"/>
+        <rdfs:comment xml:lang="en">External company that supplies items.</rdfs:comment>
+        <rdfs:label xml:lang="en">Supplier</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#SupplierFollowUp -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#SupplierFollowUp">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Activity"/>
+        <rdfs:comment xml:lang="en">Chasing a supplier about an order.</rdfs:comment>
+        <rdfs:label xml:lang="en">SupplierFollowUp</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Ward -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/nhs-supply-chain#Ward">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Department"/>
+        <rdfs:comment xml:lang="en">Inpatient ward (a kind of department).</rdfs:comment>
+        <rdfs:label xml:lang="en">Ward</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Adrenaline1mg -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Adrenaline1mg">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Pharmaceutical"/>
+        <requiresCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#CoolDryDark"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PharmaDirect"/>
+        <packSize rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</packSize>
+        <productCode>PH-3005</productCode>
+        <productName>Adrenaline 1 mg/ml ampoule</productName>
+        <unitPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.25</unitPrice>
+        <rdfs:label>Adrenaline 1 mg/ml ampoule</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Ahmed_Khan -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Ahmed_Khan">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MaterialController"/>
+        <worksIn rdf:resource="http://www.semanticweb.org/nhs-supply-chain#IntensiveCareUnit"/>
+        <staffName>Ahmed Khan</staffName>
+        <rdfs:label>Ahmed Khan</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Ambient -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Ambient">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StorageCondition"/>
+        <temperatureRange>15-25 C, dry</temperatureRange>
+        <rdfs:label>Ambient room temperature</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Amoxicillin500 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Amoxicillin500">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Pharmaceutical"/>
+        <requiresCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#CoolDryDark"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PharmaDirect"/>
+        <packSize rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</packSize>
+        <productCode>PH-3003</productCode>
+        <productName>Amoxicillin 500 mg capsules (pack 21)</productName>
+        <unitPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.40</unitPrice>
+        <rdfs:label>Amoxicillin 500 mg capsules (pack 21)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Batch_CN_90877 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Batch_CN_90877">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Batch"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#IVCannula20G"/>
+        <storedIn rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MainStores"/>
+        <batchNumber>CN-90877</batchNumber>
+        <expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2029-05-31T00:00:00</expiryDate>
+        <quantityReceived rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">200</quantityReceived>
+        <rdfs:label>CN-90877</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Batch_ECG_6620 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Batch_ECG_6620">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Batch"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#ECGElectrodes"/>
+        <storedIn rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MainStores"/>
+        <batchNumber>ECG-6620</batchNumber>
+        <expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2027-12-31T00:00:00</expiryDate>
+        <quantityReceived rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</quantityReceived>
+        <rdfs:label>ECG-6620</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Batch_FC_11402 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Batch_FC_11402">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Batch"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#FoleyCatheter14Fr"/>
+        <storedIn rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MainStores"/>
+        <batchNumber>FC-11402</batchNumber>
+        <expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2029-08-31T00:00:00</expiryDate>
+        <quantityReceived rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</quantityReceived>
+        <rdfs:label>FC-11402</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Batch_GL_24811 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Batch_GL_24811">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Batch"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#NitrileGlovesM"/>
+        <storedIn rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MainStores"/>
+        <batchNumber>GL-24811</batchNumber>
+        <expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2029-10-31T00:00:00</expiryDate>
+        <quantityReceived rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">500</quantityReceived>
+        <rdfs:label>GL-24811</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Batch_PCM_3391 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Batch_PCM_3391">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Batch"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Paracetamol500"/>
+        <storedIn rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PharmacyStores"/>
+        <batchNumber>PCM-3391</batchNumber>
+        <expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2028-03-31T00:00:00</expiryDate>
+        <quantityReceived rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">200</quantityReceived>
+        <rdfs:label>PCM-3391</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Batch_SM_77120 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Batch_SM_77120">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Batch"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#SurgicalMaskIIR"/>
+        <storedIn rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MainStores"/>
+        <batchNumber>SM-77120</batchNumber>
+        <expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2028-06-30T00:00:00</expiryDate>
+        <quantityReceived rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1000</quantityReceived>
+        <rdfs:label>SM-77120</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Batch_SY_55012 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Batch_SY_55012">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Batch"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Syringe10ml"/>
+        <storedIn rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MainStores"/>
+        <batchNumber>SY-55012</batchNumber>
+        <expiryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2030-01-31T00:00:00</expiryDate>
+        <quantityReceived rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1000</quantityReceived>
+        <rdfs:label>SY-55012</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#CarePlusMedical -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#CarePlusMedical">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Supplier"/>
+        <rdfs:label>CarePlus Medical Ltd</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#ControlledDrugCabinet -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#ControlledDrugCabinet">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StorageCondition"/>
+        <temperatureRange>Below 25 C, locked CD cabinet, double-signature register</temperatureRange>
+        <rdfs:label>Controlled drug cabinet</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#CoolDryDark -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#CoolDryDark">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StorageCondition"/>
+        <temperatureRange>Below 25 C, away from direct light</temperatureRange>
+        <rdfs:label>Cool, dry, protected from light</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#DEL_5001 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#DEL_5001">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Delivery"/>
+        <fulfils rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1001"/>
+        <hasBatch rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Batch_GL_24811"/>
+        <hasBatch rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Batch_SM_77120"/>
+        <receivedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#GoodsInBay1"/>
+        <deliveryStatus>Received</deliveryStatus>
+        <expectedDeliveryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-14T00:00:00</expectedDeliveryDate>
+        <receivedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-14T00:00:00</receivedDate>
+        <rdfs:label>DEL-5001</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#DEL_5002 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#DEL_5002">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Delivery"/>
+        <fulfils rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1002"/>
+        <hasBatch rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Batch_PCM_3391"/>
+        <receivedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#GoodsInBay1"/>
+        <deliveryStatus>Received</deliveryStatus>
+        <expectedDeliveryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-17T00:00:00</expectedDeliveryDate>
+        <receivedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-18T00:00:00</receivedDate>
+        <rdfs:label>DEL-5002</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#DEL_5004 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#DEL_5004">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Delivery"/>
+        <fulfils rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1004"/>
+        <receivedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#GoodsInBay1"/>
+        <deliveryStatus>Expected</deliveryStatus>
+        <expectedDeliveryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</expectedDeliveryDate>
+        <rdfs:label>DEL-5004</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#DEL_5005 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#DEL_5005">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Delivery"/>
+        <fulfils rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1005"/>
+        <receivedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#GoodsInBay1"/>
+        <deliveryStatus>Expected</deliveryStatus>
+        <expectedDeliveryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</expectedDeliveryDate>
+        <rdfs:label>DEL-5005</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#DEL_5006 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#DEL_5006">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Delivery"/>
+        <fulfils rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1006"/>
+        <receivedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#GoodsInBay1"/>
+        <deliveryStatus>Expected</deliveryStatus>
+        <expectedDeliveryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-26T00:00:00</expectedDeliveryDate>
+        <rdfs:label>DEL-5006</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#DEL_5007 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#DEL_5007">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Delivery"/>
+        <fulfils rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1007"/>
+        <hasBatch rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Batch_CN_90877"/>
+        <hasBatch rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Batch_SY_55012"/>
+        <receivedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#GoodsInBay1"/>
+        <deliveryStatus>Received</deliveryStatus>
+        <expectedDeliveryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-10T00:00:00</expectedDeliveryDate>
+        <receivedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-10T00:00:00</receivedDate>
+        <rdfs:label>DEL-5007</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#DEL_5008 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#DEL_5008">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Delivery"/>
+        <fulfils rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1008"/>
+        <hasBatch rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Batch_ECG_6620"/>
+        <hasBatch rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Batch_FC_11402"/>
+        <receivedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#GoodsInBay1"/>
+        <deliveryStatus>Received</deliveryStatus>
+        <expectedDeliveryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-12T00:00:00</expectedDeliveryDate>
+        <receivedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-12T00:00:00</receivedDate>
+        <rdfs:label>DEL-5008</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#DN_5001 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#DN_5001">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#DeliveryNote"/>
+        <relatesToDelivery rdf:resource="http://www.semanticweb.org/nhs-supply-chain#DEL_5001"/>
+        <rdfs:label>Delivery note for DEL_5001</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#DN_5002 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#DN_5002">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#DeliveryNote"/>
+        <relatesToDelivery rdf:resource="http://www.semanticweb.org/nhs-supply-chain#DEL_5002"/>
+        <rdfs:label>Delivery note for DEL_5002</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#DN_5007 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#DN_5007">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#DeliveryNote"/>
+        <relatesToDelivery rdf:resource="http://www.semanticweb.org/nhs-supply-chain#DEL_5007"/>
+        <rdfs:label>Delivery note for DEL_5007</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#DN_5008 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#DN_5008">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#DeliveryNote"/>
+        <relatesToDelivery rdf:resource="http://www.semanticweb.org/nhs-supply-chain#DEL_5008"/>
+        <rdfs:label>Delivery note for DEL_5008</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Daniel_Lee -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Daniel_Lee">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MaterialHandler"/>
+        <worksIn rdf:resource="http://www.semanticweb.org/nhs-supply-chain#EmergencyDepartment"/>
+        <staffName>Daniel Lee</staffName>
+        <rdfs:label>Daniel Lee</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#DisposableApron -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#DisposableApron">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PPE"/>
+        <requiresCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ambient"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#SafeGuardPPE"/>
+        <packSize rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</packSize>
+        <productCode>PPE-1004</productCode>
+        <productName>Disposable plastic apron, white</productName>
+        <unitPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.05</unitPrice>
+        <rdfs:label>Disposable plastic apron, white</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#ECGElectrodes -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#ECGElectrodes">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MedicalConsumable"/>
+        <requiresCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ambient"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MediSupplyUK"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#NorthgateHealthcare"/>
+        <packSize rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</packSize>
+        <productCode>MC-2006</productCode>
+        <productName>ECG electrodes (pack 50)</productName>
+        <unitPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.50</unitPrice>
+        <rdfs:label>ECG electrodes (pack 50)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#ED_StagingBayA -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#ED_StagingBayA">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StagingArea"/>
+        <servesDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#EmergencyDepartment"/>
+        <rdfs:label>ED Staging Bay A (resus side)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#ED_StagingBayB -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#ED_StagingBayB">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StagingArea"/>
+        <servesDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#EmergencyDepartment"/>
+        <rdfs:label>ED Staging Bay B (majors side)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#EmergencyDepartment -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#EmergencyDepartment">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Department"/>
+        <belongsTo rdf:resource="http://www.semanticweb.org/nhs-supply-chain#FenlandGeneralTrust"/>
+        <providesCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ambient"/>
+        <providesCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Refrigerated"/>
+        <rdfs:label>Emergency Department (ED)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Emily_Clarke -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Emily_Clarke">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MaterialHandler"/>
+        <worksIn rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward12"/>
+        <staffName>Emily Clarke</staffName>
+        <rdfs:label>Emily Clarke</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#FFP3Respirator -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#FFP3Respirator">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PPE"/>
+        <requiresCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ambient"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MediSupplyUK"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#SafeGuardPPE"/>
+        <packSize rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</packSize>
+        <productCode>PPE-1002</productCode>
+        <productName>FFP3 respirator mask</productName>
+        <unitPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.85</unitPrice>
+        <rdfs:label>FFP3 respirator mask</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#FenlandGeneralTrust -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#FenlandGeneralTrust">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#NHSTrust"/>
+        <rdfs:label>Fenland General Hospital NHS Foundation Trust</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#FoamDressing -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#FoamDressing">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MedicalConsumable"/>
+        <requiresCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ambient"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#CarePlusMedical"/>
+        <packSize rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</packSize>
+        <productCode>MC-2004</productCode>
+        <productName>Adhesive foam wound dressing 10x10 cm</productName>
+        <unitPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.40</unitPrice>
+        <rdfs:label>Adhesive foam wound dressing 10x10 cm</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#FoleyCatheter14Fr -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#FoleyCatheter14Fr">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MedicalConsumable"/>
+        <requiresCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ambient"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#NorthgateHealthcare"/>
+        <packSize rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</packSize>
+        <productCode>MC-2005</productCode>
+        <productName>Foley urinary catheter 14Fr</productName>
+        <unitPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.75</unitPrice>
+        <rdfs:label>Foley urinary catheter 14Fr</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#GRN_5001 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#GRN_5001">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#GoodsReceivedNote"/>
+        <relatesToDelivery rdf:resource="http://www.semanticweb.org/nhs-supply-chain#DEL_5001"/>
+        <rdfs:label>GRN for DEL_5001</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#GRN_5002 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#GRN_5002">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#GoodsReceivedNote"/>
+        <relatesToDelivery rdf:resource="http://www.semanticweb.org/nhs-supply-chain#DEL_5002"/>
+        <rdfs:label>GRN for DEL_5002</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#GRN_5007 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#GRN_5007">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#GoodsReceivedNote"/>
+        <relatesToDelivery rdf:resource="http://www.semanticweb.org/nhs-supply-chain#DEL_5007"/>
+        <rdfs:label>GRN for DEL_5007</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#GRN_5008 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#GRN_5008">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#GoodsReceivedNote"/>
+        <relatesToDelivery rdf:resource="http://www.semanticweb.org/nhs-supply-chain#DEL_5008"/>
+        <rdfs:label>GRN for DEL_5008</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#GauzeSwab -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#GauzeSwab">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MedicalConsumable"/>
+        <requiresCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ambient"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#CarePlusMedical"/>
+        <packSize rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">50</packSize>
+        <productCode>MC-2003</productCode>
+        <productName>Sterile gauze swab 10x10 cm (pack 5)</productName>
+        <unitPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.30</unitPrice>
+        <rdfs:label>Sterile gauze swab 10x10 cm (pack 5)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#GlucoseTestStrips -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#GlucoseTestStrips">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MedicalConsumable"/>
+        <requiresCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#CoolDryDark"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#NorthgateHealthcare"/>
+        <packSize rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</packSize>
+        <productCode>MC-2007</productCode>
+        <productName>Blood glucose test strips (pot 50)</productName>
+        <unitPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.80</unitPrice>
+        <rdfs:label>Blood glucose test strips (pot 50)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#GoodsInBay1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#GoodsInBay1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#GoodsIn"/>
+        <belongsTo rdf:resource="http://www.semanticweb.org/nhs-supply-chain#FenlandGeneralTrust"/>
+        <providesCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ambient"/>
+        <rdfs:label>Goods-In Bay 1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#HandSanitiser500 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#HandSanitiser500">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PPE"/>
+        <requiresCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#CoolDryDark"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MediSupplyUK"/>
+        <packSize rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</packSize>
+        <productCode>PPE-1005</productCode>
+        <productName>Alcohol hand rub 500 ml</productName>
+        <unitPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.10</unitPrice>
+        <rdfs:label>Alcohol hand rub 500 ml</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#ICU_Staging -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#ICU_Staging">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StagingArea"/>
+        <servesDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#IntensiveCareUnit"/>
+        <rdfs:label>ICU Staging Room</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#IVCannula20G -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#IVCannula20G">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MedicalConsumable"/>
+        <requiresCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ambient"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#CarePlusMedical"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#NorthgateHealthcare"/>
+        <packSize rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">50</packSize>
+        <productCode>MC-2001</productCode>
+        <productName>IV cannula 20G pink</productName>
+        <unitPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.95</unitPrice>
+        <rdfs:label>IV cannula 20G pink</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#InsulinAspart -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#InsulinAspart">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Pharmaceutical"/>
+        <requiresCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Refrigerated"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PharmaDirect"/>
+        <packSize rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</packSize>
+        <productCode>PH-3004</productCode>
+        <productName>Insulin aspart 100 units/ml 10 ml vial</productName>
+        <unitPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.08</unitPrice>
+        <rdfs:label>Insulin aspart 100 units/ml 10 ml vial</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#IntensiveCareUnit -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#IntensiveCareUnit">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Department"/>
+        <belongsTo rdf:resource="http://www.semanticweb.org/nhs-supply-chain#FenlandGeneralTrust"/>
+        <providesCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ambient"/>
+        <providesCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Refrigerated"/>
+        <rdfs:label>Intensive Care Unit (ICU)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#InternalMovement_001 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#InternalMovement_001">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#InternalMovement"/>
+        <follows rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PutAway_004"/>
+        <movedFrom rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MainStores"/>
+        <movedTo rdf:resource="http://www.semanticweb.org/nhs-supply-chain#ED_StagingBayA"/>
+        <performedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MainStores"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Daniel_Lee"/>
+        <activityDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-14T00:00:00</activityDate>
+        <activityStatus>Completed</activityStatus>
+        <rdfs:label>InternalMovement 001</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#James_Brown -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#James_Brown">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MaterialHandler"/>
+        <worksIn rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward7"/>
+        <staffName>James Brown</staffName>
+        <rdfs:label>James Brown</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Laura_Evans -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Laura_Evans">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MaterialController"/>
+        <worksIn rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward7"/>
+        <staffName>Laura Evans</staffName>
+        <rdfs:label>Laura Evans</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#MainStores -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#MainStores">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Stores"/>
+        <belongsTo rdf:resource="http://www.semanticweb.org/nhs-supply-chain#FenlandGeneralTrust"/>
+        <providesCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ambient"/>
+        <providesCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#CoolDryDark"/>
+        <rdfs:label>Main Stores</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Mark_Davies -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Mark_Davies">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Manager"/>
+        <worksIn rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MainStores"/>
+        <staffName>Mark Davies</staffName>
+        <rdfs:label>Mark Davies</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#MediSupplyUK -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#MediSupplyUK">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Supplier"/>
+        <rdfs:label>MediSupply UK Ltd</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Morphine10mg -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Morphine10mg">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Pharmaceutical"/>
+        <requiresCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#ControlledDrugCabinet"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PharmaDirect"/>
+        <packSize rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</packSize>
+        <productCode>PH-3006</productCode>
+        <productName>Morphine sulfate 10 mg/ml ampoule</productName>
+        <unitPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.15</unitPrice>
+        <rdfs:label>Morphine sulfate 10 mg/ml ampoule</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#NitrileGlovesM -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#NitrileGlovesM">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PPE"/>
+        <requiresCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ambient"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#CarePlusMedical"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MediSupplyUK"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#SafeGuardPPE"/>
+        <packSize rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</packSize>
+        <productCode>PPE-1001</productCode>
+        <productName>Nitrile examination gloves, medium (box 100)</productName>
+        <unitPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.20</unitPrice>
+        <rdfs:label>Nitrile examination gloves, medium (box 100)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#NorthgateHealthcare -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#NorthgateHealthcare">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Supplier"/>
+        <rdfs:label>Northgate Healthcare Ltd</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Oliver_Patel -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Oliver_Patel">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MaterialController"/>
+        <worksIn rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Theatres"/>
+        <staffName>Oliver Patel</staffName>
+        <rdfs:label>Oliver Patel</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Ondansetron4mg -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Ondansetron4mg">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Pharmaceutical"/>
+        <requiresCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#CoolDryDark"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PharmaDirect"/>
+        <packSize rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</packSize>
+        <productCode>PH-3007</productCode>
+        <productName>Ondansetron 4 mg/2 ml ampoule</productName>
+        <unitPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.60</unitPrice>
+        <rdfs:label>Ondansetron 4 mg/2 ml ampoule</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Ordering_001 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Ordering_001">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ordering"/>
+        <forDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#EmergencyDepartment"/>
+        <performedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#EmergencyDepartment"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Sarah_Jones"/>
+        <relatesToOrder rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1004"/>
+        <activityDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-18T00:00:00</activityDate>
+        <activityStatus>Completed</activityStatus>
+        <rdfs:label>Ordering 001</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Ordering_002 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Ordering_002">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ordering"/>
+        <forDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#IntensiveCareUnit"/>
+        <performedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#IntensiveCareUnit"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ahmed_Khan"/>
+        <relatesToOrder rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1005"/>
+        <activityDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-19T00:00:00</activityDate>
+        <activityStatus>Completed</activityStatus>
+        <rdfs:label>Ordering 002</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Ordering_003 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Ordering_003">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ordering"/>
+        <forDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward7"/>
+        <performedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward7"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Laura_Evans"/>
+        <relatesToOrder rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1002"/>
+        <activityDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-12T00:00:00</activityDate>
+        <activityStatus>Completed</activityStatus>
+        <rdfs:label>Ordering 003</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Ordering_004 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Ordering_004">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ordering"/>
+        <forDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward12"/>
+        <performedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward12"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Laura_Evans"/>
+        <relatesToOrder rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1006"/>
+        <activityDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-20T00:00:00</activityDate>
+        <activityStatus>Completed</activityStatus>
+        <rdfs:label>Ordering 004</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Ordering_005 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Ordering_005">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ordering"/>
+        <forDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Theatres"/>
+        <performedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Theatres"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Oliver_Patel"/>
+        <relatesToOrder rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1003"/>
+        <activityDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-15T00:00:00</activityDate>
+        <activityStatus>Completed</activityStatus>
+        <rdfs:label>Ordering 005</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PO_1001 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PO_1001">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PurchaseOrder"/>
+        <forDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#EmergencyDepartment"/>
+        <hasOrderLine rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1001_L1"/>
+        <hasOrderLine rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1001_L2"/>
+        <placedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Priya_Sharma"/>
+        <placedWith rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MediSupplyUK"/>
+        <expectedDeliveryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-14T00:00:00</expectedDeliveryDate>
+        <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-10T00:00:00</orderDate>
+        <orderStatus>Delivered</orderStatus>
+        <rdfs:label>PO-1001</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PO_1001_L1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PO_1001_L1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#OrderLine"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#NitrileGlovesM"/>
+        <quantityOrdered rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">500</quantityOrdered>
+        <quantityReceived rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">500</quantityReceived>
+        <rdfs:label>PO_1001 line 1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PO_1001_L2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PO_1001_L2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#OrderLine"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#SurgicalMaskIIR"/>
+        <quantityOrdered rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1000</quantityOrdered>
+        <quantityReceived rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1000</quantityReceived>
+        <rdfs:label>PO_1001 line 2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PO_1002 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PO_1002">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PurchaseOrder"/>
+        <forDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward7"/>
+        <hasOrderLine rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1002_L1"/>
+        <hasOrderLine rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1002_L2"/>
+        <placedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Tom_Wright"/>
+        <placedWith rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PharmaDirect"/>
+        <expectedDeliveryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-17T00:00:00</expectedDeliveryDate>
+        <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-12T00:00:00</orderDate>
+        <orderStatus>PartiallyDelivered</orderStatus>
+        <rdfs:label>PO-1002</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PO_1002_L1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PO_1002_L1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#OrderLine"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Paracetamol500"/>
+        <quantityOrdered rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">200</quantityOrdered>
+        <quantityReceived rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">200</quantityReceived>
+        <rdfs:label>PO_1002 line 1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PO_1002_L2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PO_1002_L2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#OrderLine"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Amoxicillin500"/>
+        <quantityOrdered rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">150</quantityOrdered>
+        <quantityReceived rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</quantityReceived>
+        <rdfs:label>PO_1002 line 2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PO_1003 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PO_1003">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PurchaseOrder"/>
+        <forDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Theatres"/>
+        <hasOrderLine rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1003_L1"/>
+        <hasOrderLine rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1003_L2"/>
+        <placedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Priya_Sharma"/>
+        <placedWith rdf:resource="http://www.semanticweb.org/nhs-supply-chain#CarePlusMedical"/>
+        <expectedDeliveryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-19T00:00:00</expectedDeliveryDate>
+        <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-15T00:00:00</orderDate>
+        <orderStatus>Pending</orderStatus>
+        <rdfs:label>PO-1003</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PO_1003_L1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PO_1003_L1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#OrderLine"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#GauzeSwab"/>
+        <quantityOrdered rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">400</quantityOrdered>
+        <quantityReceived rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</quantityReceived>
+        <rdfs:label>PO_1003 line 1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PO_1003_L2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PO_1003_L2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#OrderLine"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#FoamDressing"/>
+        <quantityOrdered rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</quantityOrdered>
+        <quantityReceived rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</quantityReceived>
+        <rdfs:label>PO_1003 line 2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PO_1004 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PO_1004">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PurchaseOrder"/>
+        <forDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#EmergencyDepartment"/>
+        <hasOrderLine rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1004_L1"/>
+        <hasOrderLine rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1004_L2"/>
+        <placedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Tom_Wright"/>
+        <placedWith rdf:resource="http://www.semanticweb.org/nhs-supply-chain#SafeGuardPPE"/>
+        <expectedDeliveryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</expectedDeliveryDate>
+        <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-18T00:00:00</orderDate>
+        <orderStatus>Pending</orderStatus>
+        <rdfs:label>PO-1004</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PO_1004_L1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PO_1004_L1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#OrderLine"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#FFP3Respirator"/>
+        <quantityOrdered rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">200</quantityOrdered>
+        <quantityReceived rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</quantityReceived>
+        <rdfs:label>PO_1004 line 1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PO_1004_L2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PO_1004_L2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#OrderLine"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#DisposableApron"/>
+        <quantityOrdered rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">500</quantityOrdered>
+        <quantityReceived rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</quantityReceived>
+        <rdfs:label>PO_1004 line 2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PO_1005 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PO_1005">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PurchaseOrder"/>
+        <forDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#IntensiveCareUnit"/>
+        <hasOrderLine rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1005_L1"/>
+        <hasOrderLine rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1005_L2"/>
+        <placedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Priya_Sharma"/>
+        <placedWith rdf:resource="http://www.semanticweb.org/nhs-supply-chain#NorthgateHealthcare"/>
+        <expectedDeliveryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</expectedDeliveryDate>
+        <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-19T00:00:00</orderDate>
+        <orderStatus>Pending</orderStatus>
+        <rdfs:label>PO-1005</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PO_1005_L1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PO_1005_L1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#OrderLine"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#IVCannula20G"/>
+        <quantityOrdered rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">150</quantityOrdered>
+        <quantityReceived rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</quantityReceived>
+        <rdfs:label>PO_1005 line 1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PO_1005_L2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PO_1005_L2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#OrderLine"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#ECGElectrodes"/>
+        <quantityOrdered rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">50</quantityOrdered>
+        <quantityReceived rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</quantityReceived>
+        <rdfs:label>PO_1005 line 2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PO_1006 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PO_1006">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PurchaseOrder"/>
+        <forDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward12"/>
+        <hasOrderLine rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1006_L1"/>
+        <hasOrderLine rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1006_L2"/>
+        <placedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Tom_Wright"/>
+        <placedWith rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MediSupplyUK"/>
+        <expectedDeliveryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-26T00:00:00</expectedDeliveryDate>
+        <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-20T00:00:00</orderDate>
+        <orderStatus>Pending</orderStatus>
+        <rdfs:label>PO-1006</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PO_1006_L1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PO_1006_L1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#OrderLine"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#NitrileGlovesM"/>
+        <quantityOrdered rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">300</quantityOrdered>
+        <quantityReceived rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</quantityReceived>
+        <rdfs:label>PO_1006 line 1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PO_1006_L2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PO_1006_L2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#OrderLine"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#HandSanitiser500"/>
+        <quantityOrdered rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">48</quantityOrdered>
+        <quantityReceived rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</quantityReceived>
+        <rdfs:label>PO_1006 line 2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PO_1007 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PO_1007">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PurchaseOrder"/>
+        <forDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#IntensiveCareUnit"/>
+        <hasOrderLine rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1007_L1"/>
+        <hasOrderLine rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1007_L2"/>
+        <placedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Priya_Sharma"/>
+        <placedWith rdf:resource="http://www.semanticweb.org/nhs-supply-chain#CarePlusMedical"/>
+        <expectedDeliveryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-10T00:00:00</expectedDeliveryDate>
+        <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-05T00:00:00</orderDate>
+        <orderStatus>Delivered</orderStatus>
+        <rdfs:label>PO-1007</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PO_1007_L1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PO_1007_L1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#OrderLine"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Syringe10ml"/>
+        <quantityOrdered rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1000</quantityOrdered>
+        <quantityReceived rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1000</quantityReceived>
+        <rdfs:label>PO_1007 line 1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PO_1007_L2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PO_1007_L2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#OrderLine"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#IVCannula20G"/>
+        <quantityOrdered rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">200</quantityOrdered>
+        <quantityReceived rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">200</quantityReceived>
+        <rdfs:label>PO_1007 line 2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PO_1008 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PO_1008">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PurchaseOrder"/>
+        <forDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward12"/>
+        <hasOrderLine rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1008_L1"/>
+        <hasOrderLine rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1008_L2"/>
+        <placedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Tom_Wright"/>
+        <placedWith rdf:resource="http://www.semanticweb.org/nhs-supply-chain#NorthgateHealthcare"/>
+        <expectedDeliveryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-12T00:00:00</expectedDeliveryDate>
+        <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-08T00:00:00</orderDate>
+        <orderStatus>PartiallyDelivered</orderStatus>
+        <rdfs:label>PO-1008</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PO_1008_L1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PO_1008_L1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#OrderLine"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#FoleyCatheter14Fr"/>
+        <quantityOrdered rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</quantityOrdered>
+        <quantityReceived rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</quantityReceived>
+        <rdfs:label>PO_1008 line 1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PO_1008_L2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PO_1008_L2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#OrderLine"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#ECGElectrodes"/>
+        <quantityOrdered rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</quantityOrdered>
+        <quantityReceived rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</quantityReceived>
+        <rdfs:label>PO_1008 line 2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PO_1009 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PO_1009">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PurchaseOrder"/>
+        <forDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#IntensiveCareUnit"/>
+        <hasOrderLine rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1009_L1"/>
+        <hasOrderLine rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1009_L2"/>
+        <placedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Priya_Sharma"/>
+        <placedWith rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PharmaDirect"/>
+        <expectedDeliveryDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-24T00:00:00</expectedDeliveryDate>
+        <orderDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-20T00:00:00</orderDate>
+        <orderStatus>Pending</orderStatus>
+        <rdfs:label>PO-1009</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PO_1009_L1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PO_1009_L1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#OrderLine"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#InsulinAspart"/>
+        <quantityOrdered rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</quantityOrdered>
+        <quantityReceived rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</quantityReceived>
+        <rdfs:label>PO_1009 line 1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PO_1009_L2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PO_1009_L2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#OrderLine"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Saline500ml"/>
+        <quantityOrdered rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">200</quantityOrdered>
+        <quantityReceived rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</quantityReceived>
+        <rdfs:label>PO_1009 line 2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Paracetamol500 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Paracetamol500">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Pharmaceutical"/>
+        <requiresCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#CoolDryDark"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PharmaDirect"/>
+        <packSize rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</packSize>
+        <productCode>PH-3002</productCode>
+        <productName>Paracetamol 500 mg tablets (pack 32)</productName>
+        <unitPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.65</unitPrice>
+        <rdfs:label>Paracetamol 500 mg tablets (pack 32)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PharmaDirect -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PharmaDirect">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Supplier"/>
+        <rdfs:label>PharmaDirect Ltd</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PharmacyStores -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PharmacyStores">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Stores"/>
+        <belongsTo rdf:resource="http://www.semanticweb.org/nhs-supply-chain#FenlandGeneralTrust"/>
+        <providesCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ambient"/>
+        <providesCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#ControlledDrugCabinet"/>
+        <providesCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#CoolDryDark"/>
+        <providesCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Refrigerated"/>
+        <rdfs:label>Pharmacy Stores</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Priya_Sharma -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Priya_Sharma">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Buyer"/>
+        <worksIn rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MainStores"/>
+        <staffName>Priya Sharma</staffName>
+        <rdfs:label>Priya Sharma</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PutAway_001 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PutAway_001">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PutAway"/>
+        <follows rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Receiving_002"/>
+        <performedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward7"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#James_Brown"/>
+        <activityDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-18T00:00:00</activityDate>
+        <activityStatus>Completed</activityStatus>
+        <rdfs:label>PutAway 001</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PutAway_002 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PutAway_002">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PutAway"/>
+        <performedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward12"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Emily_Clarke"/>
+        <activityDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-20T00:00:00</activityDate>
+        <activityStatus>Completed</activityStatus>
+        <rdfs:label>PutAway 002</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PutAway_003 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PutAway_003">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PutAway"/>
+        <follows rdf:resource="http://www.semanticweb.org/nhs-supply-chain#InternalMovement_001"/>
+        <performedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#EmergencyDepartment"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Daniel_Lee"/>
+        <activityDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-14T00:00:00</activityDate>
+        <activityStatus>Completed</activityStatus>
+        <rdfs:label>PutAway 003</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#PutAway_004 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#PutAway_004">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PutAway"/>
+        <follows rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Receiving_001"/>
+        <performedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MainStores"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#James_Brown"/>
+        <activityDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-14T00:00:00</activityDate>
+        <activityStatus>Completed</activityStatus>
+        <rdfs:label>PutAway 004</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#RR_0001 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#RR_0001">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#ReplenishmentRequest"/>
+        <forDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#EmergencyDepartment"/>
+        <raisedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Sarah_Jones"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Saline500ml"/>
+        <requestDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</requestDate>
+        <requestStatus>Pending</requestStatus>
+        <requestedQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</requestedQuantity>
+        <rdfs:label>RR-0001</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#RR_0002 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#RR_0002">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#ReplenishmentRequest"/>
+        <forDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#IntensiveCareUnit"/>
+        <raisedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ahmed_Khan"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#InsulinAspart"/>
+        <requestDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</requestDate>
+        <requestStatus>Pending</requestStatus>
+        <requestedQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">25</requestedQuantity>
+        <rdfs:label>RR-0002</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#RR_0003 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#RR_0003">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#ReplenishmentRequest"/>
+        <forDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward7"/>
+        <raisedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Laura_Evans"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Paracetamol500"/>
+        <requestDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-20T00:00:00</requestDate>
+        <requestStatus>Completed</requestStatus>
+        <requestedQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">150</requestedQuantity>
+        <rdfs:label>RR-0003</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#RR_0004 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#RR_0004">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#ReplenishmentRequest"/>
+        <forDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward12"/>
+        <raisedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Laura_Evans"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#NitrileGlovesM"/>
+        <requestDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-20T00:00:00</requestDate>
+        <requestStatus>Pending</requestStatus>
+        <requestedQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">500</requestedQuantity>
+        <rdfs:label>RR-0004</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#RR_0005 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#RR_0005">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#ReplenishmentRequest"/>
+        <forDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#EmergencyDepartment"/>
+        <raisedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Sarah_Jones"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#FFP3Respirator"/>
+        <requestDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-19T00:00:00</requestDate>
+        <requestStatus>Approved</requestStatus>
+        <requestedQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">200</requestedQuantity>
+        <rdfs:label>RR-0005</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#RR_0006 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#RR_0006">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#ReplenishmentRequest"/>
+        <forDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Theatres"/>
+        <raisedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Oliver_Patel"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#FoleyCatheter14Fr"/>
+        <requestDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</requestDate>
+        <requestStatus>Pending</requestStatus>
+        <requestedQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</requestedQuantity>
+        <rdfs:label>RR-0006</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Rachel_Green -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Rachel_Green">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Supervisor"/>
+        <worksIn rdf:resource="http://www.semanticweb.org/nhs-supply-chain#GoodsInBay1"/>
+        <staffName>Rachel Green</staffName>
+        <rdfs:label>Rachel Green</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Receiving_001 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Receiving_001">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Receiving"/>
+        <performedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#GoodsInBay1"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Rachel_Green"/>
+        <relatesToOrder rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1001"/>
+        <activityDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-14T00:00:00</activityDate>
+        <activityStatus>Completed</activityStatus>
+        <rdfs:label>Receiving 001</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Receiving_002 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Receiving_002">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Receiving"/>
+        <performedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#GoodsInBay1"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Rachel_Green"/>
+        <relatesToOrder rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1002"/>
+        <activityDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-18T00:00:00</activityDate>
+        <activityStatus>Completed</activityStatus>
+        <rdfs:label>Receiving 002</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Refrigerated -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Refrigerated">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StorageCondition"/>
+        <temperatureRange>2-8 C, do not freeze</temperatureRange>
+        <rdfs:label>Refrigerated</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Replenishment_ED_20261121 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Replenishment_ED_20261121">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Replenishment"/>
+        <forDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#EmergencyDepartment"/>
+        <performedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#EmergencyDepartment"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Sarah_Jones"/>
+        <activityDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</activityDate>
+        <activityStatus>Completed</activityStatus>
+        <rdfs:label>Replenishment ED 20261121</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Replenishment_EmergencyDepartment_20261120 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Replenishment_EmergencyDepartment_20261120">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Replenishment"/>
+        <forDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#EmergencyDepartment"/>
+        <performedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#EmergencyDepartment"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Sarah_Jones"/>
+        <activityDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-20T00:00:00</activityDate>
+        <activityStatus>Completed</activityStatus>
+        <rdfs:label>Replenishment EmergencyDepartment 20261120</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Replenishment_ICU_20261121 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Replenishment_ICU_20261121">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Replenishment"/>
+        <forDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#IntensiveCareUnit"/>
+        <performedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#IntensiveCareUnit"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ahmed_Khan"/>
+        <activityDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</activityDate>
+        <activityStatus>Completed</activityStatus>
+        <rdfs:label>Replenishment ICU 20261121</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Replenishment_IntensiveCareUnit_20261120 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Replenishment_IntensiveCareUnit_20261120">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Replenishment"/>
+        <forDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#IntensiveCareUnit"/>
+        <performedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#IntensiveCareUnit"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ahmed_Khan"/>
+        <activityDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-20T00:00:00</activityDate>
+        <activityStatus>Completed</activityStatus>
+        <rdfs:label>Replenishment IntensiveCareUnit 20261120</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Replenishment_TH_20261121 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Replenishment_TH_20261121">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Replenishment"/>
+        <forDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Theatres"/>
+        <performedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Theatres"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Oliver_Patel"/>
+        <activityDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</activityDate>
+        <activityStatus>Pending</activityStatus>
+        <rdfs:label>Replenishment TH 20261121</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Replenishment_Theatres_20261120 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Replenishment_Theatres_20261120">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Replenishment"/>
+        <forDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Theatres"/>
+        <performedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Theatres"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Oliver_Patel"/>
+        <activityDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-20T00:00:00</activityDate>
+        <activityStatus>Completed</activityStatus>
+        <rdfs:label>Replenishment Theatres 20261120</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Replenishment_W7_20261121 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Replenishment_W7_20261121">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Replenishment"/>
+        <forDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward7"/>
+        <performedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward7"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Laura_Evans"/>
+        <activityDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</activityDate>
+        <activityStatus>InProgress</activityStatus>
+        <rdfs:label>Replenishment W7 20261121</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Replenishment_Ward12_20261120 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Replenishment_Ward12_20261120">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Replenishment"/>
+        <forDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward12"/>
+        <performedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward12"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Laura_Evans"/>
+        <activityDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-20T00:00:00</activityDate>
+        <activityStatus>Completed</activityStatus>
+        <rdfs:label>Replenishment Ward12 20261120</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Replenishment_Ward7_20261120 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Replenishment_Ward7_20261120">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Replenishment"/>
+        <forDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward7"/>
+        <performedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward7"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Laura_Evans"/>
+        <activityDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-20T00:00:00</activityDate>
+        <activityStatus>Completed</activityStatus>
+        <rdfs:label>Replenishment Ward7 20261120</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#SafeGuardPPE -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#SafeGuardPPE">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Supplier"/>
+        <rdfs:label>SafeGuard PPE Ltd</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Saline500ml -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Saline500ml">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Pharmaceutical"/>
+        <requiresCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ambient"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MediSupplyUK"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PharmaDirect"/>
+        <packSize rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</packSize>
+        <productCode>PH-3001</productCode>
+        <productName>Sodium chloride 0.9% infusion 500 ml</productName>
+        <unitPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.90</unitPrice>
+        <rdfs:label>Sodium chloride 0.9% infusion 500 ml</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Sarah_Jones -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Sarah_Jones">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MaterialController"/>
+        <worksIn rdf:resource="http://www.semanticweb.org/nhs-supply-chain#EmergencyDepartment"/>
+        <staffName>Sarah Jones</staffName>
+        <rdfs:label>Sarah Jones</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_EmergencyDepartment_Adrenaline1mg -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_EmergencyDepartment_Adrenaline1mg">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#EmergencyDepartment"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Adrenaline1mg"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</minimumStockLevel>
+        <rdfs:label>Adrenaline1mg @ EmergencyDepartment</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_EmergencyDepartment_ECGElectrodes -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_EmergencyDepartment_ECGElectrodes">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#EmergencyDepartment"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#ECGElectrodes"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">90</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">120</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40</minimumStockLevel>
+        <rdfs:label>ECGElectrodes @ EmergencyDepartment</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_EmergencyDepartment_FFP3Respirator -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_EmergencyDepartment_FFP3Respirator">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#EmergencyDepartment"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#FFP3Respirator"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">200</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">50</minimumStockLevel>
+        <rdfs:label>FFP3Respirator @ EmergencyDepartment</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_EmergencyDepartment_GauzeSwab -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_EmergencyDepartment_GauzeSwab">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#EmergencyDepartment"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#GauzeSwab"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">400</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</minimumStockLevel>
+        <rdfs:label>GauzeSwab @ EmergencyDepartment</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_EmergencyDepartment_IVCannula20G -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_EmergencyDepartment_IVCannula20G">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#EmergencyDepartment"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#IVCannula20G"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">150</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40</minimumStockLevel>
+        <rdfs:label>IVCannula20G @ EmergencyDepartment</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_EmergencyDepartment_Morphine10mg -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_EmergencyDepartment_Morphine10mg">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#EmergencyDepartment"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Morphine10mg"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</minimumStockLevel>
+        <rdfs:label>Morphine10mg @ EmergencyDepartment</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_EmergencyDepartment_NitrileGlovesM -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_EmergencyDepartment_NitrileGlovesM">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#EmergencyDepartment"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#NitrileGlovesM"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">120</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">800</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">200</minimumStockLevel>
+        <rdfs:label>NitrileGlovesM @ EmergencyDepartment</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_EmergencyDepartment_Paracetamol500 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_EmergencyDepartment_Paracetamol500">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#EmergencyDepartment"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Paracetamol500"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">200</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">50</minimumStockLevel>
+        <rdfs:label>Paracetamol500 @ EmergencyDepartment</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_EmergencyDepartment_Saline500ml -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_EmergencyDepartment_Saline500ml">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#EmergencyDepartment"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Saline500ml"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">120</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40</minimumStockLevel>
+        <rdfs:label>Saline500ml @ EmergencyDepartment</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_EmergencyDepartment_SurgicalMaskIIR -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_EmergencyDepartment_SurgicalMaskIIR">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#EmergencyDepartment"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#SurgicalMaskIIR"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">900</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">600</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">200</minimumStockLevel>
+        <rdfs:label>SurgicalMaskIIR @ EmergencyDepartment</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_EmergencyDepartment_Syringe10ml -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_EmergencyDepartment_Syringe10ml">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#EmergencyDepartment"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Syringe10ml"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">300</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">400</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</minimumStockLevel>
+        <rdfs:label>Syringe10ml @ EmergencyDepartment</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_IntensiveCareUnit_Adrenaline1mg -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_IntensiveCareUnit_Adrenaline1mg">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#IntensiveCareUnit"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Adrenaline1mg"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</minimumStockLevel>
+        <rdfs:label>Adrenaline1mg @ IntensiveCareUnit</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_IntensiveCareUnit_IVCannula20G -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_IntensiveCareUnit_IVCannula20G">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#IntensiveCareUnit"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#IVCannula20G"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">150</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40</minimumStockLevel>
+        <rdfs:label>IVCannula20G @ IntensiveCareUnit</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_IntensiveCareUnit_InsulinAspart -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_IntensiveCareUnit_InsulinAspart">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#IntensiveCareUnit"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#InsulinAspart"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</minimumStockLevel>
+        <rdfs:label>InsulinAspart @ IntensiveCareUnit</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_IntensiveCareUnit_Morphine10mg -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_IntensiveCareUnit_Morphine10mg">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#IntensiveCareUnit"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Morphine10mg"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</minimumStockLevel>
+        <rdfs:label>Morphine10mg @ IntensiveCareUnit</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_IntensiveCareUnit_NitrileGlovesM -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_IntensiveCareUnit_NitrileGlovesM">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#IntensiveCareUnit"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#NitrileGlovesM"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">600</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">800</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">200</minimumStockLevel>
+        <rdfs:label>NitrileGlovesM @ IntensiveCareUnit</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_IntensiveCareUnit_Ondansetron4mg -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_IntensiveCareUnit_Ondansetron4mg">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#IntensiveCareUnit"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ondansetron4mg"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">25</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</minimumStockLevel>
+        <rdfs:label>Ondansetron4mg @ IntensiveCareUnit</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_IntensiveCareUnit_Saline500ml -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_IntensiveCareUnit_Saline500ml">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#IntensiveCareUnit"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Saline500ml"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">150</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">50</minimumStockLevel>
+        <rdfs:label>Saline500ml @ IntensiveCareUnit</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_IntensiveCareUnit_Syringe10ml -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_IntensiveCareUnit_Syringe10ml">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#IntensiveCareUnit"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Syringe10ml"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">520</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">400</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</minimumStockLevel>
+        <rdfs:label>Syringe10ml @ IntensiveCareUnit</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_MainStores_FFP3Respirator -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_MainStores_FFP3Respirator">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MainStores"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#FFP3Respirator"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">300</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2000</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">400</minimumStockLevel>
+        <rdfs:label>FFP3Respirator @ MainStores</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_MainStores_GauzeSwab -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_MainStores_GauzeSwab">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MainStores"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#GauzeSwab"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1500</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3000</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">500</minimumStockLevel>
+        <rdfs:label>GauzeSwab @ MainStores</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_MainStores_NitrileGlovesM -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_MainStores_NitrileGlovesM">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MainStores"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#NitrileGlovesM"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4000</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6000</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1000</minimumStockLevel>
+        <rdfs:label>NitrileGlovesM @ MainStores</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_MainStores_SurgicalMaskIIR -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_MainStores_SurgicalMaskIIR">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MainStores"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#SurgicalMaskIIR"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8000</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10000</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2000</minimumStockLevel>
+        <rdfs:label>SurgicalMaskIIR @ MainStores</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_PharmacyStores_InsulinAspart -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_PharmacyStores_InsulinAspart">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PharmacyStores"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#InsulinAspart"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</minimumStockLevel>
+        <rdfs:label>InsulinAspart @ PharmacyStores</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_PharmacyStores_Morphine10mg -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_PharmacyStores_Morphine10mg">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PharmacyStores"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Morphine10mg"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</minimumStockLevel>
+        <rdfs:label>Morphine10mg @ PharmacyStores</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_PharmacyStores_Paracetamol500 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_PharmacyStores_Paracetamol500">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PharmacyStores"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Paracetamol500"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">600</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1000</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">200</minimumStockLevel>
+        <rdfs:label>Paracetamol500 @ PharmacyStores</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_PharmacyStores_Saline500ml -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_PharmacyStores_Saline500ml">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PharmacyStores"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Saline500ml"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1200</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2000</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">400</minimumStockLevel>
+        <rdfs:label>Saline500ml @ PharmacyStores</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_Theatres_DisposableApron -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_Theatres_DisposableApron">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Theatres"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#DisposableApron"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">50</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">300</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80</minimumStockLevel>
+        <rdfs:label>DisposableApron @ Theatres</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_Theatres_FoamDressing -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_Theatres_FoamDressing">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Theatres"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#FoamDressing"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">120</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</minimumStockLevel>
+        <rdfs:label>FoamDressing @ Theatres</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_Theatres_FoleyCatheter14Fr -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_Theatres_FoleyCatheter14Fr">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Theatres"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#FoleyCatheter14Fr"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</minimumStockLevel>
+        <rdfs:label>FoleyCatheter14Fr @ Theatres</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_Theatres_GauzeSwab -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_Theatres_GauzeSwab">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Theatres"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#GauzeSwab"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">500</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">400</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</minimumStockLevel>
+        <rdfs:label>GauzeSwab @ Theatres</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_Theatres_NitrileGlovesM -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_Theatres_NitrileGlovesM">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Theatres"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#NitrileGlovesM"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">300</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">800</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">200</minimumStockLevel>
+        <rdfs:label>NitrileGlovesM @ Theatres</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_Ward12_FoleyCatheter14Fr -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_Ward12_FoleyCatheter14Fr">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward12"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#FoleyCatheter14Fr"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">25</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</minimumStockLevel>
+        <rdfs:label>FoleyCatheter14Fr @ Ward12</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_Ward12_GlucoseTestStrips -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_Ward12_GlucoseTestStrips">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward12"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#GlucoseTestStrips"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">70</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">50</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</minimumStockLevel>
+        <rdfs:label>GlucoseTestStrips @ Ward12</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_Ward12_HandSanitiser500 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_Ward12_HandSanitiser500">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward12"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#HandSanitiser500"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</minimumStockLevel>
+        <rdfs:label>HandSanitiser500 @ Ward12</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_Ward12_NitrileGlovesM -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_Ward12_NitrileGlovesM">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward12"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#NitrileGlovesM"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">50</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">600</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">150</minimumStockLevel>
+        <rdfs:label>NitrileGlovesM @ Ward12</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_Ward12_Saline500ml -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_Ward12_Saline500ml">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward12"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Saline500ml"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">120</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</minimumStockLevel>
+        <rdfs:label>Saline500ml @ Ward12</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_Ward12_SurgicalMaskIIR -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_Ward12_SurgicalMaskIIR">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward12"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#SurgicalMaskIIR"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">400</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</minimumStockLevel>
+        <rdfs:label>SurgicalMaskIIR @ Ward12</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_Ward7_Amoxicillin500 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_Ward7_Amoxicillin500">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward7"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Amoxicillin500"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</minimumStockLevel>
+        <rdfs:label>Amoxicillin500 @ Ward7</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_Ward7_DisposableApron -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_Ward7_DisposableApron">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward7"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#DisposableApron"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">200</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">400</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</minimumStockLevel>
+        <rdfs:label>DisposableApron @ Ward7</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_Ward7_FoamDressing -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_Ward7_FoamDressing">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward7"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#FoamDressing"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</minimumStockLevel>
+        <rdfs:label>FoamDressing @ Ward7</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_Ward7_GlucoseTestStrips -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_Ward7_GlucoseTestStrips">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward7"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#GlucoseTestStrips"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">50</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</minimumStockLevel>
+        <rdfs:label>GlucoseTestStrips @ Ward7</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_Ward7_HandSanitiser500 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_Ward7_HandSanitiser500">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward7"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#HandSanitiser500"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</minimumStockLevel>
+        <rdfs:label>HandSanitiser500 @ Ward7</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_Ward7_NitrileGlovesM -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_Ward7_NitrileGlovesM">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward7"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#NitrileGlovesM"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">250</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">600</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">150</minimumStockLevel>
+        <rdfs:label>NitrileGlovesM @ Ward7</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Stock_Ward7_Paracetamol500 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Stock_Ward7_Paracetamol500">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+        <heldAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward7"/>
+        <refersToItem rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Paracetamol500"/>
+        <currentQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</currentQuantity>
+        <lastCountedDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-21T00:00:00</lastCountedDate>
+        <maximumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">200</maximumStockLevel>
+        <minimumStockLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">50</minimumStockLevel>
+        <rdfs:label>Paracetamol500 @ Ward7</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#SupplierFollowUp_001 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#SupplierFollowUp_001">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#SupplierFollowUp"/>
+        <performedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MainStores"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Tom_Wright"/>
+        <relatesToOrder rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1003"/>
+        <activityDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-20T00:00:00</activityDate>
+        <activityStatus>Completed</activityStatus>
+        <rdfs:label>SupplierFollowUp 001</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#SupplierFollowUp_002 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#SupplierFollowUp_002">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#SupplierFollowUp"/>
+        <performedAt rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MainStores"/>
+        <performedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Tom_Wright"/>
+        <relatesToOrder rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PO_1002"/>
+        <activityDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-11-19T00:00:00</activityDate>
+        <activityStatus>Completed</activityStatus>
+        <rdfs:label>SupplierFollowUp 002</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#SurgicalMaskIIR -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#SurgicalMaskIIR">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#PPE"/>
+        <requiresCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ambient"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MediSupplyUK"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#SafeGuardPPE"/>
+        <packSize rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">50</packSize>
+        <productCode>PPE-1003</productCode>
+        <productName>Type IIR fluid-resistant surgical mask</productName>
+        <unitPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.12</unitPrice>
+        <rdfs:label>Type IIR fluid-resistant surgical mask</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Syringe10ml -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Syringe10ml">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MedicalConsumable"/>
+        <requiresCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ambient"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#CarePlusMedical"/>
+        <suppliedBy rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MediSupplyUK"/>
+        <packSize rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</packSize>
+        <productCode>MC-2002</productCode>
+        <productName>Luer-lock syringe 10 ml</productName>
+        <unitPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.08</unitPrice>
+        <rdfs:label>Luer-lock syringe 10 ml</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Theatres -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Theatres">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Department"/>
+        <belongsTo rdf:resource="http://www.semanticweb.org/nhs-supply-chain#FenlandGeneralTrust"/>
+        <providesCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ambient"/>
+        <providesCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Refrigerated"/>
+        <rdfs:label>Main Theatres</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Theatres_Staging -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Theatres_Staging">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StagingArea"/>
+        <servesDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Theatres"/>
+        <rdfs:label>Theatres Staging Corridor</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Tom_Wright -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Tom_Wright">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Buyer"/>
+        <worksIn rdf:resource="http://www.semanticweb.org/nhs-supply-chain#MainStores"/>
+        <staffName>Tom Wright</staffName>
+        <rdfs:label>Tom Wright</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Ward12 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Ward12">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward"/>
+        <belongsTo rdf:resource="http://www.semanticweb.org/nhs-supply-chain#FenlandGeneralTrust"/>
+        <providesCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ambient"/>
+        <providesCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Refrigerated"/>
+        <rdfs:label>Ward 12 - Elderly Care</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Ward7 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Ward7">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward"/>
+        <belongsTo rdf:resource="http://www.semanticweb.org/nhs-supply-chain#FenlandGeneralTrust"/>
+        <providesCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ambient"/>
+        <providesCondition rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Refrigerated"/>
+        <rdfs:label>Ward 7 - General Medicine</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/nhs-supply-chain#Wards_Staging -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/nhs-supply-chain#Wards_Staging">
+        <rdf:type rdf:resource="http://www.semanticweb.org/nhs-supply-chain#StagingArea"/>
+        <servesDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward12"/>
+        <servesDepartment rdf:resource="http://www.semanticweb.org/nhs-supply-chain#Ward7"/>
+        <rdfs:label>Level 3 Ward Staging Area</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/nhs-supply-chain#Activity"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/nhs-supply-chain#Batch"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/nhs-supply-chain#Delivery"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/nhs-supply-chain#Document"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/nhs-supply-chain#Item"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/nhs-supply-chain#Location"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/nhs-supply-chain#Organisation"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/nhs-supply-chain#StaffRole"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/nhs-supply-chain#StockRecord"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/nhs-supply-chain#StorageCondition"/>
+        </owl:members>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
